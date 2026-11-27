@@ -7,7 +7,12 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-  }
+  },
+  verification: {
+    other: {
+      'facebook-domain-verification': '6bs9i3xsinmhcd4rng4le3magnsai6',
+    },
+  },
 };
 
 export const viewport: Viewport = {
