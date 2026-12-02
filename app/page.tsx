@@ -858,6 +858,30 @@ export default function Home() {
               </span>
             </div>
           </div>
+
+          {/* Legal & Registration Row */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.3fr_1.1fr_1.4fr_auto] gap-x-12 gap-y-6 items-start mt-6 pt-6 border-t border-[#E7DED3]/60">
+            <div>
+              <span className="block text-[11px] font-semibold tracking-[1.5px] uppercase text-[#77716A] mb-1">
+                LEGAL NAME
+              </span>
+              <p className="text-[14px] sm:text-[15px] font-medium text-[#171513]">
+                THE FIRST FLOOR PRIVATE LIMITED
+              </p>
+            </div>
+
+            <div>
+              <span className="block text-[11px] font-semibold tracking-[1.5px] uppercase text-[#77716A] mb-1">
+                GST NO.
+              </span>
+              <p className="text-[14px] sm:text-[15px] font-medium text-[#171513] tracking-wide">
+                07AANCT5108L1ZY
+              </p>
+            </div>
+
+            <div className="hidden lg:block" />
+            <div className="hidden lg:block w-[140px]" />
+          </div>
         </div> 
       </footer>
     </main>
