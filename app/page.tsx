@@ -5,64 +5,49 @@ import CircularText from './component/CircularText';
 import CTA from './component/cta';
 
 const galleryImages = [
-  "/1/Copy of DSC01533.jpg",
-  "/1/Copy of DSC01552.jpg",
-  "/1/Copy of DSC01693.jpg",
+  "/aboutbig.JPG",
+  "/aboutsmall.JPG",
+  "/food.JPG",
+  "/package.JPG",
   "/1/Copy of DSC01775.jpg",
   "/1/Copy of DSC01850.jpg",
-  "/1/Copy of DSC01976.jpg",
-  "/2/Copy of RM408231.JPG",
-  "/2/Copy of RM408240.JPG",
-  "/2/Copy of RM408251.JPG",
-  "/2/Copy of RM408255.JPG",
   "/2/Copy of RM408269.JPG",
-  "/2/Copy of RM408276.JPG",
-  "/2/Copy of RM408285.JPG",
-];
-
-const foodImages = [
-  "/foodfilter/Copy of RM408240.JPG",
-  "/foodfilter/Copy of RM408264.JPG",
-  "/foodfilter/Copy of RM408276.JPG",
-  "/foodfilter/Copy of RM408285.JPG",
-  "/foodfilter/Copy of RM408300.JPG",
   "/foodfilter/Copy of RM408316.JPG",
   "/foodfilter/Copy of RM408332.JPG",
   "/foodfilter/Copy of RM408338.JPG",
   "/foodfilter/Copy of RM408352.JPG",
-  "/foodfilter/Copy of RM408368.JPG",
 ];
 
-const drinksImages = [
-  "/drinksfilter/JASP0016.jpg",
-  "/drinksfilter/JASP0028.jpg",
-  "/drinksfilter/JASP0048.jpg",
-  "/drinksfilter/JASP0082.jpg",
-  "/drinksfilter/JASP0110.jpg",
-  "/drinksfilter/JASP0133.jpg",
-  "/drinksfilter/JASP0146.jpg",
-  "/drinksfilter/JASP0327.jpg",
+const foodImages = [
+  "/foodfilter/Copy of RM408264.JPG",
+  "/foodfilter/Copy of RM408316.JPG",
+  "/foodfilter/Copy of RM408332.JPG",
+  "/foodfilter/Copy of RM408338.JPG",
+  "/foodfilter/Copy of RM408352.JPG",
+  "/food.JPG",
+  "/aboutbig.JPG",
+  "/2/Copy of RM408269.JPG",
+  "/package.JPG",
 ];
 
 const partyImages = [
   "/package.JPG",
   "/food.JPG",
-  "/drink.jpg",
-  "/foodfilter/Copy of RM408276.JPG",
-  "/drinksfilter/JASP0028.jpg",
   "/aboutbig.JPG",
-  "/photos/DSC00062.JPG",
-  "/foodfilter/Copy of RM408300.JPG",
-  "/drinksfilter/JASP0133.jpg",
+  "/aboutsmall.JPG",
+  "/1/Copy of DSC01775.jpg",
+  "/1/Copy of DSC01850.jpg",
+  "/2/Copy of RM408269.JPG",
+  "/foodfilter/Copy of RM408332.JPG",
+  "/foodfilter/Copy of RM408352.JPG",
 ];
 
 const menuCategories = [
   { id: 'food' as const, label: 'Food Menu', pdf: '/3_FOOD%20MENU-1_merged.pdf' },
-  { id: 'drinks' as const, label: 'Drink Menu', pdf: '/drinks.pdf' },
   { id: 'party' as const, label: 'Party Menu', pdf: '/party.pdf' },
 ];
 
-const menuItemsData: Record<string, Array<{ num: string; name: string; price: string; desc: string }>> = {
+const menuItemsData: Record<'food' | 'party', Array<{ num: string; name: string; price: string; desc: string }>> = {
   food: [
     { num: '01', name: 'Palm Burrata', price: '₹1,050', desc: 'Heirloom tomato, basil oil & sourdough' },
     { num: '02', name: 'Slow-Cooked Lamb Chops', price: '₹1,850', desc: 'Rosemary jus, asparagus & garlic mash' },
@@ -71,36 +56,25 @@ const menuItemsData: Record<string, Array<{ num: string; name: string; price: st
     { num: '05', name: 'Seasonal Handmade Pasta', price: '₹1,250', desc: 'Fresh herbs, parmesan & seasonal vegetables' },
     { num: '06', name: 'The First Floor Grill', price: '₹1,650', desc: 'Charred vegetables, herbs & signature glaze' },
     { num: '07', name: 'Artisan Baos & Spreads', price: '₹850', desc: 'Steamed brioche baos with trio of house dips' },
-    { num: '08', name: 'Spiced Cocktail Prawns', price: '₹1,350', desc: 'Togarashi spice, yuzu aioli & garden cress' },
+    { num: '08', name: 'Spiced Togarashi Prawns', price: '₹1,350', desc: 'Togarashi spice, yuzu aioli & garden cress' },
     { num: '09', name: 'Palm Signature Dessert', price: '₹650', desc: 'Seasonal fruit, cream & toasted crumble' },
   ],
-  drinks: [
-    { num: '01', name: 'Botanical Palm Spritz', price: '₹750', desc: 'Garden botanicals, citrus tonic & sparkling prosecco' },
-    { num: '02', name: 'Clarified Milk Punch', price: '₹850', desc: 'Spiced rum, pineapple, citrus & clarified whey' },
-    { num: '03', name: 'Smoked Mezcalita', price: '₹850', desc: 'Artisanal mezcal, fresh lime & smoked chilli salt rim' },
-    { num: '04', name: 'The Golden Mile Highball', price: '₹800', desc: 'Japanese whisky, soda & charred orange peel' },
-    { num: '05', name: 'Saffron & Cardamom Sour', price: '₹850', desc: 'Bourbon, saffron cordial, lemon & silky foam' },
-    { num: '06', name: 'Roasted Espresso Martini', price: '₹750', desc: 'Cold brew espresso, vodka & Madagascar vanilla' },
-    { num: '07', name: 'Artisanal Gin & Tonic', price: '₹800', desc: 'House-infused botanicals, elderflower & fresh thyme' },
-    { num: '08', name: 'Berry Kombucha Cooler', price: '₹450', desc: 'Fermented berries, crushed mint & effervescent soda' },
-    { num: '09', name: 'Curated Reserve Wine', price: '₹1,200', desc: 'Premium international vintage pours by the glass' },
-  ],
   party: [
-    { num: '01', name: 'Rooftop Soirée Package', price: '₹2,500 / guest', desc: 'Free-flowing cocktails, passed canapés & rooftop views' },
-    { num: '02', name: 'The First Floor Feast', price: '₹2,200 / guest', desc: 'Curated multi-course family feast with drink pairing' },
-    { num: '03', name: 'Sunset Cocktails & Grazing', price: '₹1,800 / guest', desc: 'Signature cocktail bar, artisanal grazing tables & DJ setup' },
+    { num: '01', name: 'Rooftop Soirée Package', price: '₹2,500 / guest', desc: 'Curated mocktails, passed canapés & rooftop views' },
+    { num: '02', name: 'The First Floor Feast', price: '₹2,200 / guest', desc: 'Curated multi-course family feast with artisanal pairings' },
+    { num: '03', name: 'Sunset Terrace & Grazing', price: '₹1,800 / guest', desc: 'Artisanal grazing tables, refreshing mocktails & DJ setup' },
     { num: '04', name: "Celebration Chef's Table", price: '₹2,800 / guest', desc: 'Private multi-course tasting menu tailored for milestones' },
     { num: '05', name: 'Corporate & Private Dining', price: 'Custom Quote', desc: 'Bespoke culinary experience with private terrace access' },
-    { num: '06', name: 'Weekend Rooftop Brunch', price: '₹1,950 / guest', desc: 'Signature brunch cocktails, live grills & leisurely plates' },
+    { num: '06', name: 'Weekend Rooftop Brunch', price: '₹1,950 / guest', desc: 'Freshly brewed mocktails, live grills & leisurely plates' },
     { num: '07', name: 'Intimate Gathering Menu', price: '₹1,900 / guest', desc: 'Curated appetisers, sharing mains & bespoke desserts' },
-    { num: '08', name: 'Cocktail Reception Package', price: '₹2,100 / guest', desc: 'Crafted cocktails, gourmet sliders & bao platters' },
-    { num: '09', name: 'Midnight Celebration Bites', price: '₹1,650 / guest', desc: 'Late-night cocktails, artisanal bites & celebratory toasts' },
+    { num: '08', name: 'Evening Reception Package', price: '₹2,100 / guest', desc: 'Artisanal refreshments, gourmet sliders & bao platters' },
+    { num: '09', name: 'Midnight Celebration Bites', price: '₹1,650 / guest', desc: 'Late-night artisanal bites, refreshing mocktails & desserts' },
   ],
 };
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<'food' | 'drinks' | 'party'>('food');
+  const [activeTab, setActiveTab] = useState<'food' | 'party'>('food');
   const [imageStep, setImageStep] = useState(0);
 
   useEffect(() => {
@@ -112,8 +86,7 @@ export default function Home() {
 
   const currentCategory = menuCategories.find((c) => c.id === activeTab) || menuCategories[0];
   const activeItems = menuItemsData[activeTab] || menuItemsData.food;
-  const categoryImages =
-    activeTab === 'drinks' ? drinksImages : activeTab === 'party' ? partyImages : foodImages;
+  const categoryImages = activeTab === 'party' ? partyImages : foodImages;
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -152,7 +125,7 @@ export default function Home() {
           </h1>
 
           <p className="hero-text text-white/75 !text-[17px] max-lg:!text-[15px] leading-[1.8] max-w-[480px] mt-6 max-lg:mt-5">
-            The First Floor brings people together over thoughtfully crafted dishes, refreshing drinks, and rooftop evenings that make every moment worth savouring.
+            The First Floor brings people together over thoughtfully crafted dishes, warm hospitality, and rooftop evenings that make every moment worth savouring.
           </p>
 
           <div className="hero-buttons flex items-center gap-[25px] mt-[35px] max-lg:flex-col max-lg:items-start max-lg:gap-4">
@@ -348,32 +321,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="experience-grid !grid grid-cols-1 md:!grid-cols-3 gap-4 lg:gap-5">
-            <article className="experience-card relative h-[480px] max-lg:h-[400px] overflow-hidden group">
-              <img
-                src="/drink.jpg"
-                alt="Drinks"
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
-              <div className="experience-content absolute z-[2] left-[30px] right-[30px] bottom-[30px] max-lg:left-[22px] max-lg:right-[22px] max-lg:bottom-[22px]">
-                <small className="text-[#A2C4AB] text-[11px] tracking-[2px] block">01 · DRINKS</small>
-                <h3 className="font-serif text-[33px] max-lg:text-[31px] font-normal my-2">Drinks</h3>
-                <p className="text-white/70 text-[14px] leading-[1.7]">
-                  Signature cocktails, fine spirits and refreshments curated for every toast.
-                </p>
-                <a
-                  href="/drinks.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block text-[14px] border-b border-white pb-1 mt-4 hover:text-[#A2C4AB] hover:border-[#A2C4AB] transition-colors"
-                >
-                  View Drinks Menu (PDF) →
-                </a>
-              </div>
-            </article>
-
+          <div className="experience-grid !grid grid-cols-1 md:!grid-cols-2 gap-4 lg:gap-5">
             <article className="experience-card relative h-[480px] max-lg:h-[400px] overflow-hidden group">
               <img
                 src="/food.JPG"
@@ -383,7 +331,7 @@ export default function Home() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
               <div className="experience-content absolute z-[2] left-[30px] right-[30px] bottom-[30px] max-lg:left-[22px] max-lg:right-[22px] max-lg:bottom-[22px]">
-                <small className="text-[#A2C4AB] text-[11px] tracking-[2px] block">02 · FOOD</small>
+                <small className="text-[#A2C4AB] text-[11px] tracking-[2px] block">01 · FOOD</small>
                 <h3 className="font-serif text-[33px] max-lg:text-[31px] font-normal my-2">Food</h3>
                 <p className="text-white/70 text-[14px] leading-[1.7]">
                   Thoughtfully crafted plates, bold culinary flavours, and seasonal ingredients.
@@ -408,7 +356,7 @@ export default function Home() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
               <div className="experience-content absolute z-[2] left-[30px] right-[30px] bottom-[30px] max-lg:left-[22px] max-lg:right-[22px] max-lg:bottom-[22px]">
-                <small className="text-[#A2C4AB] text-[11px] tracking-[2px] block">03 · PACKAGES</small>
+                <small className="text-[#A2C4AB] text-[11px] tracking-[2px] block">02 · PACKAGES</small>
                 <h3 className="font-serif text-[33px] max-lg:text-[31px] font-normal my-2">Packages</h3>
                 <p className="text-white/70 text-[14px] leading-[1.7]">
                   Tailored dining packages, curated menus and special gatherings made easy.
@@ -573,7 +521,7 @@ export default function Home() {
             <div className="event-row flex items-center justify-between gap-6 py-8 border-b border-[#E7DED3]">
               <div className="event-info max-w-[580px]">
                 <h3 className="font-serif text-[28px] sm:text-[32px] font-normal leading-tight text-[#171513]">Friday at The First Floor</h3>
-                <p className="text-[#77716A] text-[15px] sm:text-[16px] leading-[1.6] mt-2">An evening of delicious food, crafted cocktails and great company.</p>
+                <p className="text-[#77716A] text-[15px] sm:text-[16px] leading-[1.6] mt-2">An evening of delicious food, warm hospitality and great company.</p>
               </div>
               <a href="#reservation" onClick={closeMenu} className="event-book text-[15px] font-medium border-b border-current pb-1 flex-shrink-0 hover:text-[#1C2D20] transition-colors">
                 Reserve →

@@ -3,7 +3,7 @@ import './globals.css';
 
 const siteTitle = 'The First Floor | Rooftop Dining & Restaurant in New Delhi';
 const siteDescription =
-  'Discover The First Floor, a rooftop dining destination in New Delhi for thoughtfully crafted dishes, refreshing drinks, warm hospitality, and memorable dining experiences.';
+  'Discover The First Floor, a rooftop dining destination in New Delhi for thoughtfully crafted dishes, warm hospitality, and memorable dining experiences.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.thefirstfloordelhi.com'),
