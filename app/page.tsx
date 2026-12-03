@@ -30,24 +30,11 @@ const foodImages = [
   "/package.JPG",
 ];
 
-const partyImages = [
-  "/package.JPG",
-  "/food.JPG",
-  "/aboutbig.JPG",
-  "/aboutsmall.JPG",
-  "/1/Copy of DSC01775.jpg",
-  "/1/Copy of DSC01850.jpg",
-  "/2/Copy of RM408269.JPG",
-  "/foodfilter/Copy of RM408332.JPG",
-  "/foodfilter/Copy of RM408352.JPG",
-];
-
 const menuCategories = [
   { id: 'food' as const, label: 'Food Menu', pdf: '/3_FOOD%20MENU-1_merged.pdf' },
-  { id: 'party' as const, label: 'Party Menu', pdf: '/party.pdf' },
 ];
 
-const menuItemsData: Record<'food' | 'party', Array<{ num: string; name: string; price: string; desc: string }>> = {
+const menuItemsData = {
   food: [
     { num: '01', name: 'Palm Burrata', price: '₹1,050', desc: 'Heirloom tomato, basil oil & sourdough' },
     { num: '02', name: 'Slow-Cooked Lamb Chops', price: '₹1,850', desc: 'Rosemary jus, asparagus & garlic mash' },
@@ -59,22 +46,11 @@ const menuItemsData: Record<'food' | 'party', Array<{ num: string; name: string;
     { num: '08', name: 'Spiced Togarashi Prawns', price: '₹1,350', desc: 'Togarashi spice, yuzu aioli & garden cress' },
     { num: '09', name: 'Palm Signature Dessert', price: '₹650', desc: 'Seasonal fruit, cream & toasted crumble' },
   ],
-  party: [
-    { num: '01', name: 'Rooftop Soirée Package', price: '₹2,500 / guest', desc: 'Curated mocktails, passed canapés & rooftop views' },
-    { num: '02', name: 'The First Floor Feast', price: '₹2,200 / guest', desc: 'Curated multi-course family feast with artisanal pairings' },
-    { num: '03', name: 'Sunset Terrace & Grazing', price: '₹1,800 / guest', desc: 'Artisanal grazing tables, refreshing mocktails & DJ setup' },
-    { num: '04', name: "Celebration Chef's Table", price: '₹2,800 / guest', desc: 'Private multi-course tasting menu tailored for milestones' },
-    { num: '05', name: 'Corporate & Private Dining', price: 'Custom Quote', desc: 'Bespoke culinary experience with private terrace access' },
-    { num: '06', name: 'Weekend Rooftop Brunch', price: '₹1,950 / guest', desc: 'Freshly brewed mocktails, live grills & leisurely plates' },
-    { num: '07', name: 'Intimate Gathering Menu', price: '₹1,900 / guest', desc: 'Curated appetisers, sharing mains & bespoke desserts' },
-    { num: '08', name: 'Evening Reception Package', price: '₹2,100 / guest', desc: 'Artisanal refreshments, gourmet sliders & bao platters' },
-    { num: '09', name: 'Midnight Celebration Bites', price: '₹1,650 / guest', desc: 'Late-night artisanal bites, refreshing mocktails & desserts' },
-  ],
 };
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<'food' | 'party'>('food');
+  const [activeTab, setActiveTab] = useState<'food'>('food');
   const [imageStep, setImageStep] = useState(0);
 
   useEffect(() => {
@@ -84,9 +60,9 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
-  const currentCategory = menuCategories.find((c) => c.id === activeTab) || menuCategories[0];
-  const activeItems = menuItemsData[activeTab] || menuItemsData.food;
-  const categoryImages = activeTab === 'party' ? partyImages : foodImages;
+  const currentCategory = menuCategories[0];
+  const activeItems = menuItemsData.food;
+  const categoryImages = foodImages;
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -321,7 +297,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="experience-grid !grid grid-cols-1 md:!grid-cols-2 gap-4 lg:gap-5">
+          <div className="experience-grid !grid grid-cols-1 gap-4 lg:gap-5">
             <article className="experience-card relative h-[480px] max-lg:h-[400px] overflow-hidden group">
               <img
                 src="/food.JPG"
@@ -343,31 +319,6 @@ export default function Home() {
                   className="inline-block text-[14px] border-b border-white pb-1 mt-4 hover:text-[#A2C4AB] hover:border-[#A2C4AB] transition-colors"
                 >
                   View Food Menu (PDF) →
-                </a>
-              </div>
-            </article>
-
-            <article className="experience-card relative h-[480px] max-lg:h-[400px] overflow-hidden group">
-              <img
-                src="/package.JPG"
-                alt="Packages"
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
-              <div className="experience-content absolute z-[2] left-[30px] right-[30px] bottom-[30px] max-lg:left-[22px] max-lg:right-[22px] max-lg:bottom-[22px]">
-                <small className="text-[#A2C4AB] text-[11px] tracking-[2px] block">02 · PACKAGES</small>
-                <h3 className="font-serif text-[33px] max-lg:text-[31px] font-normal my-2">Packages</h3>
-                <p className="text-white/70 text-[14px] leading-[1.7]">
-                  Tailored dining packages, curated menus and special gatherings made easy.
-                </p>
-                <a
-                  href="/party.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block text-[14px] border-b border-white pb-1 mt-4 hover:text-[#A2C4AB] hover:border-[#A2C4AB] transition-colors"
-                >
-                  View Party Packages (PDF) →
                 </a>
               </div>
             </article>

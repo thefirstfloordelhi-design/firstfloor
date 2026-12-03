@@ -197,16 +197,6 @@ export default function Navbar({
                     <span>Food</span>
                     <span className="text-[11px] text-[#77716A] uppercase font-semibold tracking-wider group-hover/item:text-[#1C2D20]">PDF ↗</span>
                   </a>
-                  <a
-                    href="/party.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setDropdownOpen(false)}
-                    className="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-[14px] font-medium hover:bg-[#F6F5F2] hover:text-[#1C2D20] transition-colors group/item"
-                  >
-                    <span>Party Packages</span>
-                    <span className="text-[11px] text-[#77716A] uppercase font-semibold tracking-wider group-hover/item:text-[#1C2D20]">PDF ↗</span>
-                  </a>
                 </div>
               </div>
             </div>
@@ -391,16 +381,6 @@ export default function Navbar({
                       className="flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white font-sans text-[15px] font-medium transition-all group"
                     >
                       <span className="group-hover:text-[#94D1A4] transition-colors">Food Menu</span>
-                      <span className="text-[11px] font-semibold tracking-wider text-[#94D1A4] uppercase">PDF ↗</span>
-                    </a>
-                    <a
-                      href="/party.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={handleClose}
-                      className="flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white font-sans text-[15px] font-medium transition-all group"
-                    >
-                      <span className="group-hover:text-[#94D1A4] transition-colors">Party Packages</span>
                       <span className="text-[11px] font-semibold tracking-wider text-[#94D1A4] uppercase">PDF ↗</span>
                     </a>
                   </div>
